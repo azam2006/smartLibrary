@@ -160,9 +160,9 @@ VALUES
 ON CONFLICT (book_id) DO NOTHING;
 
 INSERT INTO lib_books
-    (category_id, title, isbn, published_year, total_copies, available_copies)
+    (book_id, category_id, title, isbn, published_year, total_copies, available_copies)
 VALUES
-    (1, 'The Clean Coder', '978-0137081073', 2011, 3, 3)
+    (6, 1, 'The Clean Coder', '978-0137081073', 2011, 3, 3)
 ON CONFLICT (isbn) DO NOTHING;
 
 INSERT INTO lib_book_authors (book_id, author_id) VALUES
