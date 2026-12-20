@@ -11,6 +11,12 @@ PostgreSQL va Express.js asosidagi 7 ta bog'langan jadvalga ega kutubxona loyiha
 5. `npm run dev` yoki `npm start` qiling; backend xatolari server ishlayotgan terminalda ham ko'rinadi.
 6. Brauzerda `http://localhost:3000`
 
+## Render deployment
+
+- Build command: `npm install`; start command: `npm start`.
+- Set `DATABASE_URL` to the PostgreSQL internal connection URL and generate a strong `JWT_SECRET` in Render. `DATABASE_URL` takes precedence over the local `DB_*` settings.
+- Render's free PostgreSQL database expires after 30 days, and free web services sleep after inactivity. Back up the database before it expires.
+
 ## Demo kirish
 
 - Administrator: `azamjon.admin@gmail.com` / `Admin@123`
