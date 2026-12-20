@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartLibrary - Kutubxona boshqaruvi</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><strong>Smart<span>Library</span></strong></div>
+    <button id="logoutBtn" class="btn ghost" hidden>Chiqish</button>
+  </header>
+
+  <main>
+    <section id="loginPage" class="login-page">
+      <form id="loginForm" class="login-card">
+        <p class="eyebrow">Kutubxona tizimi</p>
+        <h1>Hisobga kirish</h1>
+        <label>Email
+          <input id="email" type="email" placeholder="azamjon.admin@gmail.com" required>
+        </label>
+        <label>Parol
+          <input id="password" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="btn primary" type="submit">Kirish</button>
+        <p class="hint">Admin demo paroli: Admin@123. User demo paroli: User@123.</p>
+        <p id="loginError" class="error"></p>
+      </form>
+    </section>
+
+    <section id="appPage" hidden>
+      <aside class="sidebar">
+        <nav>
+          <button class="nav-item active" data-page="dashboard">Boshqaruv paneli</button>
+          <button class="nav-item" data-page="books">Kitoblar</button>
+          <button class="nav-item" data-page="authors">Mualliflar</button>
+          <button class="nav-item" data-page="categories">Kategoriyalar</button>
+          <button class="nav-item" data-page="loans">Ijaralar</button>
+          <button class="nav-item" data-page="reports">Hisobotlar</button>
+          <button class="nav-item admin-only" data-page="users">Foydalanuvchilar</button>
+        </nav>
+        <div class="profile">
+          <b id="profileName"></b>
+          <small id="profileRole"></small>
+        </div>
+      </aside>
+
+      <div class="content">
+        <p id="appError" class="error" role="alert" hidden></p>
+        <section id="dashboard" class="page">
+          <div class="title-row">
+            <div><p class="eyebrow">Umumiy ko‘rinish</p><h1>Boshqaruv paneli</h1></div>
+          </div>
+          <div id="stats" class="stats"></div>
+          <div class="grid-two">
+            <article class="panel"><h2>Kechikkan ijaralar</h2><div id="overdueTable"></div></article>
+            <article class="panel"><h2>Eng faol kategoriyalar</h2><div id="categoryTable"></div></article>
+          </div>
+        </section>
+
+        <section id="books" class="page" hidden>
+          <div class="title-row">
+            <div><p class="eyebrow">Katalog</p><h1>Kitoblar</h1></div>
+            <button id="addBookBtn" class="btn primary admin-only">+ Yangi kitob</button>
+          </div>
+          <div class="filters">
+            <input id="bookSearch" placeholder="Kitob, muallif yoki ISBN bo‘yicha qidirish">
+            <select id="bookAuthorFilter" aria-label="Muallif bo‘yicha qidirish"><option value="">Barcha mualliflar</option></select>
+            <select id="categoryFilter"><option value="">Barcha kategoriyalar</option></select>
+            <select id="bookFilter">
+              <option value="all">Barcha kitoblar</option>
+              <option value="available">Mavjud nusxasi bor</option>
+              <option value="no_author">Muallifi biriktirilmagan</option>
+              <option value="not_loaned">Hozir ijarada emas</option>
+            </select>
+            <select id="bookSort">
+              <option value="title">Nomi bo‘yicha</option>
+              <option value="most_available">Eng ko‘p mavjud nusxa</option>
+              <option value="most_borrowed">Eng ko‘p ijaraga olingan</option>
+              <option value="newest">Eng yangi nashr</option>
+            </select>
+            <input id="yearFrom" type="number" min="1450" max="2100" placeholder="Yildan boshlab">
+          </div>
+          <div class="panel table-wrap" id="booksTable"></div>
+        </section>
+
+        <section id="authors" class="page" hidden>
+          <div class="title-row">
+            <div><p class="eyebrow">Kitoblar bilan M:N bog‘lanish</p><h1>Mualliflar</h1></div>
+            <button id="addAuthorBtn" class="btn primary admin-only">+ Yangi muallif</button>
+          </div>
+          <div class="filters">
+            <input id="authorSearch" placeholder="Muallif yoki mamlakat bo‘yicha qidirish">
+            <select id="authorCountryFilter"><option value="">Barcha mamlakatlar</option></select>
+            <select id="authorFilter">
+              <option value="all">Barcha mualliflar</option>
+              <option value="has_books">Kitobi bor mualliflar</option>
+              <option value="multiple_books">2+ kitobi bor mualliflar</option>
+              <option value="above_average">O‘rtachadan ko‘p kitobi bor</option>
+            </select>
+          </div>
+          <div class="panel table-wrap" id="authorsTable"></div>
+        </section>
+
+        <section id="categories" class="page" hidden>
+          <div class="title-row">
+            <div><p class="eyebrow">Kitoblarni guruhlash</p><h1>Kategoriyalar</h1></div>
+          </div>
+          <form id="categoryForm" class="filters admin-only">
+            <input id="categoryName" placeholder="Yangi kategoriya nomi" required>
+            <button class="btn primary" type="submit">Kategoriya qo‘shish</button>
+          </form>
+          <div id="categoryMessage" class="hint" role="status"></div>
+          <div class="panel table-wrap" id="categoriesTable"></div>
+        </section>
+
+        <section id="loans" class="page" hidden>
+          <div class="title-row">
+            <div><p class="eyebrow">Davr faoliyati</p><h1>Ijaralar</h1></div>
+            <div>
+              <button id="markOverdueBtn" class="btn ghost admin-only">Kechikkanlarni yangilash</button>
+              <button id="borrowBtn" class="btn primary">+ Kitob olish</button>
+            </div>
+          </div>
+          <div id="loanMessage" class="hint" role="status"></div>
+          <div class="panel table-wrap" id="loansTable"></div>
+        </section>
+
+        <section id="reports" class="page" hidden>
+          <div class="title-row"><div><p class="eyebrow">Analitika</p><h1>Hisobotlar</h1></div></div>
+          <div class="grid-two">
+            <article class="panel"><h2>Kechikkan ijaralar</h2><div id="overdueReport"></div></article>
+            <article class="panel"><h2>Jarimalar</h2><div id="finesReport"></div></article>
+            <article class="panel"><h2>Foydalanuvchi bo‘yicha to‘lanmagan jarima</h2><div id="unpaidFinesReport"></div></article>
+            <article class="panel"><h2>Faol ijara (v_active_loans)</h2><div id="activeLoansView"></div></article>
+            <article class="panel"><h2>Kitoblar zaxirasi (v_book_inventory)</h2><div id="inventoryView"></div></article>
+            <article class="panel"><h2>Kitob va muallif katalogi</h2><div id="combinedCatalog"></div></article>
+            <article class="panel"><h2>O‘rtacha mavjud nusxalar</h2><div id="inventorySummary"></div></article>
+          </div>
+        </section>
+
+        <section id="users" class="page" hidden>
+          <div class="title-row"><div><p class="eyebrow">Boshqaruv</p><h1>Foydalanuvchilar</h1></div></div>
+          <div class="panel table-wrap" id="usersTable"></div>
+        </section>
+
+      </div>
+    </section>
+  </main>
+
+  <dialog id="bookDialog">
+    <form id="bookForm" method="dialog">
+      <h2 id="bookDialogTitle">Yangi kitob</h2>
+      <input type="hidden" id="bookId">
+      <label>Nomi<input id="bookTitle" required></label>
+      <label>ISBN<input id="bookIsbn" required></label>
+      <label>Yili<input id="bookYear" type="number"></label>
+      <label>Kategoriyasi<select id="bookCategory" required></select></label>
+      <label>Mualliflar (bir nechta tanlash mumkin)<select id="bookAuthors" multiple size="5"></select></label>
+      <label>Nusxalar soni<input id="bookCopies" type="number" min="0" required></label>
+      <label>Nusxalar mavjud<input id="bookAvailable" type="number" min="0"></label>
+      <div class="dialog-actions"><button class="btn ghost" value="cancel" type="button" id="closeBookDialog">Bekor qilish</button><button class="btn primary" type="submit">Saqlash</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="authorDialog">
+    <form id="authorForm" method="dialog">
+      <h2 id="authorDialogTitle">Yangi muallif</h2>
+      <input type="hidden" id="authorId">
+      <label>Muallif ismi<input id="authorName" required></label>
+      <label>Mamlakat<input id="authorCountry"></label>
+      <label>Kitoblari (bir nechta tanlash mumkin)<select id="authorBooks" multiple size="6"></select></label>
+      <div class="dialog-actions"><button class="btn ghost" value="cancel" type="button" id="closeAuthorDialog">Bekor qilish</button><button class="btn primary" type="submit">Saqlash</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="borrowDialog">
+    <form id="borrowForm" method="dialog">
+      <h2 id="borrowDialogTitle">Kitob olish</h2>
+      <label id="borrowUserField" class="admin-only">Foydalanuvchi<select id="borrowUser"></select></label>
+      <label>Kitob<select id="borrowBook" required></select></label>
+      <label>Qaytarish sanasi<input id="dueDate" type="date" required></label>
+      <div class="dialog-actions"><button class="btn ghost" value="cancel" type="button" id="closeBorrowDialog">Bekor qilish</button><button class="btn primary" type="submit">Tasdiqlash</button></div>
+    </form>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>

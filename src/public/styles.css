@@ -1,0 +1,26 @@
+:root { --navy:#18263d; --blue:#1f67c2; --sky:#edf4fb; --line:#dde5ef; --text:#1b2638; --muted:#738096; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:0; font-family:Segoe UI,Arial,sans-serif; color:var(--text); background:#f5f7fb; }
+.topbar { height:64px; display:flex; align-items:center; justify-content:space-between; padding:0 28px; background:white; border-bottom:1px solid var(--line); position:fixed; z-index:10; width:100%; }
+.topbar strong { font-size:20px; }.topbar strong span { color:var(--blue); }
+.login-page { min-height:100vh; display:grid; place-items:center; background:linear-gradient(135deg,#eef5fc,#f8fafc); }
+.login-card { width:min(420px,calc(100% - 32px)); background:white; border:1px solid var(--line); border-radius:16px; padding:36px; box-shadow:0 18px 45px rgba(27,38,56,.08); }
+.login-card h1 { margin:4px 0 24px; }.eyebrow { color:var(--blue); text-transform:uppercase; letter-spacing:.12em; font-size:12px; font-weight:700; margin:0 0 5px; }
+label { display:grid; gap:8px; color:#536174; font-size:13px; margin:14px 0; }
+input,select { width:100%; border:1px solid var(--line); background:white; border-radius:8px; padding:11px 12px; font:inherit; color:var(--text); }
+select[multiple] { min-height:110px; }
+.btn { border:0; border-radius:8px; padding:10px 15px; cursor:pointer; font-weight:700; }.btn.primary { background:var(--blue); color:white; }.btn.ghost { background:#eef2f7; color:var(--text); }
+.hint { color:var(--muted); font-size:12px; }.error { color:#c83d3d; }
+#appPage { min-height:100vh; padding-top:64px; }.sidebar { position:fixed; left:0; top:64px; bottom:0; width:220px; background:var(--navy); padding:20px 12px; display:flex; flex-direction:column; }
+.nav-item { width:100%; border:0; background:transparent; color:#cbd5e6; border-radius:8px; padding:12px 14px; text-align:left; cursor:pointer; margin:3px 0; }.nav-item.active { background:#2a3b56; color:white; }
+.profile { margin-top:auto; color:white; display:grid; gap:3px; padding:12px; border-top:1px solid rgba(255,255,255,.1); }.profile small { color:#9fb0c7; }
+.content { margin-left:220px; padding:30px; }.title-row { display:flex; align-items:center; justify-content:space-between; }.title-row h1 { margin:0 0 22px; }.stats { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+.stat { background:white; border:1px solid var(--line); border-radius:12px; padding:18px; }.stat b { display:block; font-size:28px; margin-top:8px; }
+.grid-two { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px; }.panel { background:white; border:1px solid var(--line); border-radius:12px; padding:18px; }.panel h2 { margin:0 0 14px; font-size:16px; }
+.filters { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:14px; }.filters input { max-width:360px; }.filters select { max-width:220px; }.table-wrap { overflow:auto; }
+table { width:100%; border-collapse:collapse; }th,td { border-bottom:1px solid var(--line); text-align:left; padding:11px 10px; font-size:13px; }th { color:var(--muted); font-weight:600; }tr:last-child td { border-bottom:0; }
+.action { border:0; background:none; color:var(--blue); cursor:pointer; font-weight:700; }.status { border-radius:20px; padding:5px 9px; font-size:11px; font-weight:700; }.status.ACTIVE { background:#e8f1fc; color:#1f67c2; }.status.RETURNED { background:#e8f5ed; color:#23834d; }.status.OVERDUE { background:#fdecec; color:#b94242; }
+dialog { border:1px solid var(--line); border-radius:12px; padding:24px; width:min(480px,calc(100% - 32px)); }dialog::backdrop { background:rgba(16,28,48,.42); }.dialog-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:18px; }
+@media(max-width:900px){.sidebar{width:170px}.content{margin-left:170px}.stats{grid-template-columns:repeat(2,1fr)}.grid-two{grid-template-columns:1fr}}
+@media(max-width:600px){.sidebar{position:static;width:100%;height:auto}.sidebar nav{display:flex;overflow-x:auto}.nav-item{width:auto}.profile{display:none}.content{margin:0;padding:20px}.stats{grid-template-columns:1fr}.topbar{position:relative}#appPage{padding-top:0}}
